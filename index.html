@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bata FootLab — Step into Personalized Comfort</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC0000;
+    --red-dark: #990000;
+    --red-light: #ff2222;
+    --black: #0f0f0f;
+    --white: #ffffff;
+    --gray: #f4f4f4;
+    --gray-mid: #888;
+    --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--red);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--red); }
+  .nav-logo-sub { font-size: 0.6rem; font-weight: 600; letter-spacing: 3px; color: var(--gray-mid); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--black); transition: color var(--transition); }
+  .nav-links a:hover { color: var(--red); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 64px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--red); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 7rem);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-title span { color: var(--red); }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 48px;
+    line-height: 1.5;
+  }
+  .hero-pills {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .pill {
+    padding: 8px 20px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.7);
+    transition: all var(--transition);
+  }
+  .pill:hover { border-color: var(--red); color: var(--red); }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    transition: all var(--transition);
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--red-light); transform: translateX(4px); }
+  .hero-cta .arrow { transition: transform var(--transition); }
+  .hero-cta:hover .arrow { transform: translateX(6px); }
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-img-grid {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 3px;
+    opacity: 0.7;
+  }
+  .hero-img-cell {
+    background: var(--red-dark);
+    overflow: hidden;
+  }
+  .hero-img-cell:nth-child(1) { grid-row: span 2; background: #1a0000; }
+  .hero-img-cell:nth-child(2) { background: #2a0000; }
+  .hero-img-cell:nth-child(3) { background: #1f0000; }
+  .hero-img-cell:nth-child(4) { grid-row: span 1; background: #0d0000; }
+  .hero-img-cell:nth-child(5) { background: #220000; }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(204,0,0,0.3), transparent 60%);
+    pointer-events: none; z-index: 1;
+  }
+  .hero-since {
+    position: absolute; bottom: 40px; right: 40px; z-index: 3;
+    text-align: right;
+  }
+  .hero-since-num { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: rgba(255,255,255,0.08); line-height: 1; }
+  .hero-since-label { font-size: 0.6rem; letter-spacing: 4px; color: rgba(255,255,255,0.3); text-transform: uppercase; }
+
+  /* ── SECTIONS common ── */
+  section { padding: 96px 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .section-label {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--red); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .section-title span { color: var(--red); }
+  .section-lead {
+    font-size: 1rem; color: var(--gray-mid);
+    line-height: 1.7; max-width: 640px;
+    margin-bottom: 56px;
+  }
+
+  /* ── ABOUT / CONCEPT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 4/3;
+    background: var(--black);
+    overflow: hidden;
+  }
+  .about-visual-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+  }
+  .scan-anim {
+    width: 120px; height: 160px;
+    position: relative;
+  }
+  .scan-foot {
+    width: 80px; height: 120px;
+    border: 2px solid rgba(204,0,0,0.5);
+    border-radius: 40px 40px 50% 50%;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-line {
+    position: absolute; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    animation: scanMove 2s ease-in-out infinite;
+    top: 0;
+    box-shadow: 0 0 12px var(--red);
+  }
+  @keyframes scanMove {
+    0%, 100% { top: 0; opacity: 1; }
+    50% { top: calc(100% - 2px); opacity: 0.7; }
+  }
+  .scan-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(204,0,0,0.4) 1px, transparent 1px);
+    background-size: 8px 8px;
+    animation: dotPulse 3s ease-in-out infinite;
+  }
+  @keyframes dotPulse { 0%,100%{opacity:0.3} 50%{opacity:0.7} }
+  .scan-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem; letter-spacing: 4px;
+    color: var(--red); margin-top: 16px;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .about-visual-tag {
+    position: absolute; bottom: 24px; left: 24px;
+    background: var(--red); color: var(--white);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+    padding: 8px 16px; text-transform: uppercase;
+  }
+  .key-message {
+    background: var(--black); color: var(--white);
+    padding: 24px 32px; margin-top: 32px;
+    border-left: 4px solid var(--red);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem; line-height: 1.5;
+  }
+  .about-points { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+  .about-point {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; border: 1px solid #eee;
+    transition: all var(--transition);
+  }
+  .about-point:hover { border-color: var(--red); transform: translateX(4px); }
+  .about-point-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: var(--red); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .about-point-text h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+  .about-point-text p { font-size: 0.8rem; color: var(--gray-mid); line-height: 1.5; }
+
+  /* ── VISION ── */
+  #vision { background: var(--black); color: var(--white); }
+  #vision .section-title { color: var(--white); }
+  #vision .section-lead { color: rgba(255,255,255,0.5); }
+  .vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .vision-box {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 40px;
+    position: relative; overflow: hidden;
+    transition: border-color var(--transition);
+  }
+  .vision-box:hover { border-color: var(--red); }
+  .vision-box::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--red);
+  }
+  .vision-box-icon { font-size: 2.5rem; margin-bottom: 20px; }
+  .vision-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--white);
+    margin-bottom: 16px; letter-spacing: 1px;
+  }
+  .vision-box p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 24px; }
+  .obj-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .obj-list li {
+    font-size: 0.8rem; color: rgba(255,255,255,0.7);
+    display: flex; gap: 10px; align-items: flex-start;
+    line-height: 1.5;
+  }
+  .obj-list li::before { content: '→'; color: var(--red); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .vision-pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 8px;
+  }
+  .vision-pillar {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 20px; text-align: center;
+    transition: all var(--transition);
+  }
+  .vision-pillar:hover { background: rgba(204,0,0,0.15); border-color: var(--red); }
+  .vision-pillar-icon { font-size: 1.6rem; margin-bottom: 8px; }
+  .vision-pillar p { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+  /* ── BRAND ── */
+  #brand { background: var(--gray); }
+  .brand-grid { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; gap: 2px; }
+  .brand-card {
+    background: var(--white); padding: 40px 32px;
+    transition: all var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .brand-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .brand-card:hover::after { transform: scaleX(1); }
+  .brand-card:hover { transform: translateY(-4px); }
+  .brand-card-icon { font-size: 2rem; margin-bottom: 16px; }
+  .brand-card h4 { font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; color: var(--red); }
+  .brand-card p { font-size: 0.8rem; color: var(--gray-mid); line-height: 1.6; }
+  .brand-card.highlight { background: var(--black); }
+  .brand-card.highlight h4 { color: var(--red); }
+  .brand-card.highlight p { color: rgba(255,255,255,0.6); }
+  .brand-card.highlight .brand-card-icon { filter: none; }
+
+  /* ── MARKET NEED ── */
+  #need { background: var(--white); }
+  .need-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .need-problems { display: flex; flex-direction: column; gap: 0; }
+  .need-problem {
+    display: flex; gap: 20px; align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+    transition: all var(--transition); cursor: default;
+  }
+  .need-problem:hover { background: #fff5f5; border-bottom-color: var(--red); }
+  .need-problem-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: #eee; min-width: 40px;
+    transition: color var(--transition);
+  }
+  .need-problem:hover .need-problem-num { color: var(--red); }
+  .need-problem h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 2px; }
+  .need-problem p { font-size: 0.75rem; color: var(--gray-mid); }
+  .need-solution {
+    background: var(--black); color: var(--white);
+    padding: 48px; display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .need-solution::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: var(--red); opacity: 0.08;
+  }
+  .need-solution h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; line-height: 1.1; color: var(--white);
+    margin-bottom: 24px;
+  }
+  .need-solution h3 span { color: var(--red); }
+  .need-solution p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 32px; }
+  .need-solution-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+  .need-tag {
+    padding: 6px 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--black); color: var(--white); }
+  #how .section-title { color: var(--white); }
+  #how .section-lead { color: rgba(255,255,255,0.5); }
+  .steps-timeline { position: relative; }
+  .steps-timeline::before {
+    content: ''; position: absolute; left: 32px; top: 0; bottom: 0;
+    width: 2px; background: rgba(204,0,0,0.2);
+  }
+  .step {
+    display: flex; gap: 32px; align-items: flex-start;
+    padding: 32px 0; position: relative;
+  }
+  .step:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .step-num {
+    width: 64px; height: 64px; min-width: 64px;
+    background: var(--red); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+    position: relative; z-index: 1;
+    transition: all var(--transition);
+  }
+  .step:hover .step-num { transform: scale(1.1); }
+  .step-icon { font-size: 1.5rem; margin-bottom: 4px; }
+  .step-content { flex: 1; padding-top: 8px; }
+  .step-content h4 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+    color: var(--white); letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .step-content p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .process-bar {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    padding: 24px 32px; margin-top: 48px;
+    display: flex; align-items: center; justify-content: center; gap: 0;
+  }
+  .process-step {
+    display: flex; align-items: center; gap: 0;
+  }
+  .process-step-item {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 0 24px;
+  }
+  .process-step-item span:first-child { font-size: 1.5rem; }
+  .process-step-item span:last-child {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
+    color: rgba(255,255,255,0.5); text-transform: uppercase;
+  }
+  .process-arrow {
+    font-size: 1.2rem; color: var(--red); margin: 0 -8px;
+    align-self: flex-start; margin-top: 12px;
+  }
+
+  /* ── SWOT ── */
+  #swot { background: var(--white); }
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .swot-card {
+    padding: 48px 40px;
+    position: relative;
+  }
+  .swot-card.strengths { background: var(--black); color: var(--white); }
+  .swot-card.weaknesses { background: var(--gray); }
+  .swot-card.opportunities { background: var(--gray); }
+  .swot-card.threats { background: var(--red); color: var(--white); }
+  .swot-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem; line-height: 1;
+    position: absolute; top: 16px; right: 24px;
+    opacity: 0.08;
+  }
+  .swot-card.strengths .swot-letter { color: var(--red); opacity: 0.3; }
+  .swot-card.threats .swot-letter { color: var(--white); opacity: 0.15; }
+  .swot-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; margin-bottom: 24px; letter-spacing: 1px;
+  }
+  .swot-card.strengths h3 { color: var(--red); }
+  .swot-card.weaknesses h3 { color: var(--black); }
+  .swot-card.opportunities h3 { color: var(--black); }
+  .swot-card.threats h3 { color: var(--white); }
+  .swot-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .swot-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 0.82rem; line-height: 1.5;
+  }
+  .swot-card.strengths .swot-list li { color: rgba(255,255,255,0.8); }
+  .swot-card.weaknesses .swot-list li { color: #555; }
+  .swot-card.opportunities .swot-list li { color: #555; }
+  .swot-card.threats .swot-list li { color: rgba(255,255,255,0.9); }
+  .swot-list li::before { content: '●'; font-size: 0.5rem; margin-top: 4px; flex-shrink: 0; }
+  .swot-card.strengths .swot-list li::before { color: var(--red); }
+  .swot-card.weaknesses .swot-list li::before { color: #aaa; }
+  .swot-card.opportunities .swot-list li::before { color: var(--black); }
+  .swot-card.threats .swot-list li::before { color: rgba(255,255,255,0.6); }
+
+  /* ── SEGMENTS ── */
+  #segments { background: var(--black); color: var(--white); }
+  #segments .section-title { color: var(--white); }
+  #segments .section-lead { color: rgba(255,255,255,0.5); }
+  .segments-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .segment-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 36px 32px;
+    transition: all var(--transition); position: relative;
+    overflow: hidden;
+  }
+  .segment-card:hover { border-color: var(--red); background: rgba(204,0,0,0.06); }
+  .segment-num {
+    position: absolute; top: 16px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+    color: rgba(255,255,255,0.05);
+  }
+  .segment-icon { font-size: 2rem; margin-bottom: 16px; }
+  .segment-card h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+  .segment-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .segment-list li { font-size: 0.8rem; color: rgba(255,255,255,0.6); display: flex; gap: 8px; }
+  .segment-list li::before { content: '—'; color: var(--red); }
+  .cities-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .city-badge {
+    background: rgba(204,0,0,0.15); border: 1px solid rgba(204,0,0,0.3);
+    padding: 4px 16px; font-size: 0.72rem; font-weight: 600;
+    color: rgba(255,255,255,0.8); letter-spacing: 1px;
+  }
+
+  /* ── 7Ps ── */
+  #mix { background: var(--white); }
+  .mix-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 2px; }
+  .mix-grid-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .p-card {
+    background: var(--gray); padding: 32px 24px;
+    transition: all var(--transition); position: relative; overflow: hidden;
+  }
+  .p-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .p-card:hover::before { transform: scaleX(1); }
+  .p-card:hover { background: var(--white); box-shadow: 0 4px 32px rgba(0,0,0,0.06); }
+  .p-card-icon {
+    width: 48px; height: 48px;
+    background: var(--red); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 16px;
+  }
+  .p-card h4 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .p-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .p-list li { font-size: 0.75rem; color: var(--gray-mid); display: flex; gap: 8px; align-items: flex-start; }
+  .p-list li::before { content: '·'; color: var(--red); font-size: 1.2rem; line-height: 0.9; }
+
+  /* ── ROADMAP ── */
+  #roadmap { background: var(--black); color: var(--white); }
+  #roadmap .section-title { color: var(--white); }
+  #roadmap .section-lead { color: rgba(255,255,255,0.5); }
+  .roadmap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .roadmap-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    padding: 36px 28px; position: relative;
+    transition: all var(--transition);
+  }
+  .roadmap-card:hover { border-color: var(--red); background: rgba(204,0,0,0.05); }
+  .roadmap-card-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;
+    color: var(--red); line-height: 1; margin-bottom: 8px;
+  }
+  .roadmap-icon { font-size: 1.8rem; margin-bottom: 16px; }
+  .roadmap-card h4 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+    color: var(--white); letter-spacing: 1px; margin-bottom: 16px;
+  }
+  .roadmap-card h4 span { color: var(--red); }
+  .roadmap-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .roadmap-list li { font-size: 0.75rem; color: rgba(255,255,255,0.5); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+  .roadmap-list li::before { content: '›'; color: var(--red); font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--red); color: var(--white);
+    padding: 80px 0 40px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 64px; }
+  .footer-brand h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+    line-height: 1; margin-bottom: 4px; color: var(--white);
+  }
+  .footer-brand p { font-size: 0.75rem; letter-spacing: 3px; color: rgba(255,255,255,0.7); text-transform: uppercase; }
+  .footer-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.2rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 360px; line-height: 1.5;
+    text-align: right;
+  }
+  .footer-icons { display: flex; gap: 24px; justify-content: center; margin-bottom: 48px; }
+  .footer-icon-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .footer-icon-circle {
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    transition: all var(--transition);
+  }
+  .footer-icon-circle:hover { background: rgba(255,255,255,0.3); transform: scale(1.1); }
+  .footer-icon-item span:last-child { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.2); margin-bottom: 32px; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.7rem; color: rgba(255,255,255,0.6);
+  }
+  .footer-walk { font-family: 'Bebas Neue', sans-serif; letter-spacing: 4px; font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 24px 80px; }
+    .about-grid, .vision-grid, .need-layout { grid-template-columns: 1fr; }
+    .brand-grid { grid-template-columns: 1fr 1fr; }
+    .swot-grid, .segments-grid, .mix-grid, .roadmap-grid, .footer-top { grid-template-columns: 1fr; }
+    .mix-grid-bottom { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; gap: 24px; }
+    .footer-tagline { text-align: left; }
+    .container { padding: 0 24px; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div>
+      <div class="nav-logo-text">Bata FootLab</div>
+      <div class="nav-logo-sub">Step into Personalized Comfort</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Concept</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#swot">Strategy</a></li>
+    <li><a href="#mix">Marketing Mix</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Bata Bangladesh · Since 1962</div>
+    <h1 class="hero-title">Bata<br><span>Foot</span>Lab</h1>
+    <p class="hero-subtitle">Redefining Footwear through<br>Smart FootCare Innovation</p>
+    <div class="hero-pills">
+      <div class="pill">Comfort in Every Step</div>
+      <div class="pill">Quality You Can Trust</div>
+      <div class="pill">A Legacy of Care</div>
+    </div>
+    <a href="#about" class="hero-cta">
+      Explore the Innovation
+      <span class="arrow">→</span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img-cell"></div>
+      <div class="hero-img-cell"></div>
+      <div class="hero-img-cell"></div>
+      <div class="hero-img-cell"></div>
+      <div class="hero-img-cell"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-since">
+      <div class="hero-since-num">1962</div>
+      <div class="hero-since-label">Est. in Bangladesh</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / CONCEPT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-up">
+        <div class="section-label">From Shoes to Smart Care</div>
+        <h2 class="section-title">Not Just Shoes —<br><span>Smart Foot-Care.</span></h2>
+        <p class="section-lead">Bata FootLab is a new service concept under Bata Bangladesh. It goes beyond selling shoes — helping customers understand their foot health and choose the right footwear for their life.</p>
+        <ul class="about-points">
+          <li class="about-point">
+            <div class="about-point-icon">🏪</div>
+            <div class="about-point-text">
+              <h4>In-Store Innovation</h4>
+              <p>A dedicated FootLab zone inside selected Bata outlets across major cities.</p>
+            </div>
+          </li>
+          <li class="about-point">
+            <div class="about-point-icon">👟</div>
+            <div class="about-point-text">
+              <h4>Beyond Retail</h4>
+              <p>Not just shoe sales — personalized foot-health consultation at the point of purchase.</p>
+            </div>
+          </li>
+          <li class="about-point">
+            <div class="about-point-icon">🦶</div>
+            <div class="about-point-text">
+              <h4>Personalized Guidance</h4>
+              <p>Customers understand their foot condition and receive tailored footwear recommendations.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="key-message">"Not just shoes — smart foot-care."</div>
+      </div>
+      <div class="fade-up fade-up-delay-2">
+        <div class="about-visual">
+          <div class="about-visual-inner">
+            <div class="scan-anim">
+              <div class="scan-foot">
+                <div class="scan-dots"></div>
+                <div class="scan-line"></div>
+              </div>
+            </div>
+            <div class="scan-label">Digital Foot Scan Active</div>
+          </div>
+          <div class="about-visual-tag">Smart Scanning Technology</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & OBJECTIVES -->
+<section id="vision">
+  <div class="container">
+    <div class="section-label">Purpose & Direction</div>
+    <h2 class="section-title" style="color:white">Our Marketing <span>Vision & Objectives</span></h2>
+    <p class="section-lead">Making Bata a leader in smart, health-focused footwear in Bangladesh — innovation built on decades of trust.</p>
+    <div class="vision-grid">
+      <div class="vision-box fade-up">
+        <div class="vision-box-icon">👁</div>
+        <h3>Our Vision</h3>
+        <p>To establish Bata as the leader in smart and health-focused footwear across Bangladesh — combining generations of trust with cutting-edge foot-care technology.</p>
+        <div class="vision-pillars">
+          <div class="vision-pillar">
+            <div class="vision-pillar-icon">💡</div>
+            <p>Innovation</p>
+          </div>
+          <div class="vision-pillar">
+            <div class="vision-pillar-icon">🤝</div>
+            <p>Customer Value</p>
+          </div>
+          <div class="vision-pillar">
+            <div class="vision-pillar-icon">❤️</div>
+            <p>Health Focus</p>
+          </div>
+          <div class="vision-pillar">
+            <div class="vision-pillar-icon">🏆</div>
+            <p>Brand Leadership</p>
+          </div>
+        </div>
+      </div>
+      <div class="vision-box fade-up fade-up-delay-2">
+        <div class="vision-box-icon">🎯</div>
+        <h3>Objectives</h3>
+        <ul class="obj-list">
+          <li>Improve customer value through personalized footwear solutions</li>
+          <li>Introduce smart foot-scanning technology in Bata outlets</li>
+          <li>Position Bata as a pioneer in preventive foot-care</li>
+          <li>Attract health-conscious customers, diabetic patients, and comfort-seeking buyers</li>
+          <li>Build stronger brand differentiation from competitors</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND TRUST -->
+<section id="brand" style="padding-top:0; padding-bottom:0;">
+  <div class="section-label" style="padding:64px 48px 16px; max-width:1200px; margin:0 auto;">A Brand Built on Trust</div>
+  <h2 class="section-title" style="padding:0 48px 48px; max-width:1200px; margin:0 auto;">Bata Bangladesh:<br><span style="color:var(--red)">Six Decades of Excellence</span></h2>
+  <div class="brand-grid">
+    <div class="brand-card fade-up">
+      <div class="brand-card-icon">🛡️</div>
+      <h4>Trusted for Generations</h4>
+      <p>A footwear brand that Bangladeshi families have relied on since 1962.</p>
+    </div>
+    <div class="brand-card fade-up fade-up-delay-1">
+      <div class="brand-card-icon">🗺️</div>
+      <h4>Wide Retail Network</h4>
+      <p>Outlets spanning the country — from major cities to regional hubs.</p>
+    </div>
+    <div class="brand-card fade-up fade-up-delay-2">
+      <div class="brand-card-icon">💎</div>
+      <h4>Affordable & Stylish</h4>
+      <p>Durable, well-designed products accessible to all income levels.</p>
+    </div>
+    <div class="brand-card highlight fade-up fade-up-delay-3">
+      <div class="brand-card-icon" style="font-size:2rem;margin-bottom:16px;">⭐</div>
+      <h4>Strong Customer Loyalty</h4>
+      <p style="color:rgba(255,255,255,0.6)">Bata's long-standing reputation makes it the ideal brand to introduce FootLab in Bangladesh — trusted enough to lead foot-health innovation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET NEED -->
+<section id="need">
+  <div class="container">
+    <div class="section-label">The Problem We Solve</div>
+    <h2 class="section-title">The Market Need:<br><span>Comfort, Health & Personalization</span></h2>
+    <p class="section-lead">Bangladeshi customers are becoming increasingly aware of comfort, health, and lifestyle needs — yet the market lacks solutions that address foot health holistically.</p>
+    <div class="need-layout">
+      <div class="need-problems fade-up">
+        <div class="need-problem">
+          <div class="need-problem-num">01</div>
+          <div>
+            <h4>Foot Pain</h4>
+            <p>Millions of people suffer from chronic foot discomfort with no guidance on proper footwear.</p>
+          </div>
+        </div>
+        <div class="need-problem">
+          <div class="need-problem-num">02</div>
+          <div>
+            <h4>Wrong Shoe Size Problems</h4>
+            <p>Most shoppers buy shoes by feel rather than precise fit data.</p>
+          </div>
+        </div>
+        <div class="need-problem">
+          <div class="need-problem-num">03</div>
+          <div>
+            <h4>Posture Discomfort</h4>
+            <p>Poor footwear choices lead to long-term posture and joint issues.</p>
+          </div>
+        </div>
+        <div class="need-problem">
+          <div class="need-problem-num">04</div>
+          <div>
+            <h4>Diabetes-Related Foot Complications</h4>
+            <p>Diabetic patients urgently need specialized, medically-aware footwear.</p>
+          </div>
+        </div>
+        <div class="need-problem">
+          <div class="need-problem-num">05</div>
+          <div>
+            <h4>Lack of Personalized Solutions</h4>
+            <p>No retail brand currently offers data-driven, individualized footwear advice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="need-solution fade-up fade-up-delay-2">
+        <h3>The market needs a service that connects <span>footwear</span> with <span>foot-health care.</span></h3>
+        <p>Bata FootLab bridges this gap — using technology to translate foot data into personalized product recommendations, right at the point of purchase.</p>
+        <div class="need-solution-tags">
+          <span class="need-tag">Cushioned Comfort</span>
+          <span class="need-tag">All-Day Support</span>
+          <span class="need-tag">Better Fit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-label">The Experience</div>
+    <h2 class="section-title" style="color:white">How the <span>FootLab Experience</span> Works</h2>
+    <p class="section-lead">A seamless 5-step journey from walk-in to walk-out — personalized, fast, and data-driven.</p>
+    <div class="steps-timeline">
+      <div class="step fade-up">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-icon">🏪</div>
+          <h4>Customer Visit</h4>
+          <p>Customer visits a Bata outlet with a designated FootLab zone. No appointment needed.</p>
+        </div>
+      </div>
+      <div class="step fade-up fade-up-delay-1">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-icon">📡</div>
+          <h4>Foot Scan</h4>
+          <p>Smart scanner collects comprehensive foot data in seconds — arch type, pressure points, length, and walking pattern.</p>
+        </div>
+      </div>
+      <div class="step fade-up fade-up-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-icon">📊</div>
+          <h4>Analysis</h4>
+          <p>System identifies pressure points, arch type, posture imbalance, and pain areas — generating a digital foot report.</p>
+        </div>
+      </div>
+      <div class="step fade-up fade-up-delay-3">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-icon">👟</div>
+          <h4>Recommendation</h4>
+          <p>Customer receives personalized suggestions: orthopedic shoes, diabetic-friendly footwear, custom insoles, or comfort footwear.</p>
+        </div>
+      </div>
+      <div class="step fade-up fade-up-delay-4">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <div class="step-icon">🛍️</div>
+          <h4>Purchase / Referral</h4>
+          <p>Customer purchases the recommended product or, if necessary, receives a medical referral for specialist care.</p>
+        </div>
+      </div>
+    </div>
+    <div class="process-bar fade-up">
+      <div class="process-step">
+        <div class="process-step-item"><span>🦶</span><span>Scan</span></div>
+        <span class="process-arrow">→</span>
+        <div class="process-step-item"><span>📊</span><span>Analyze</span></div>
+        <span class="process-arrow">→</span>
+        <div class="process-step-item"><span>💬</span><span>Recommend</span></div>
+        <span class="process-arrow">→</span>
+        <div class="process-step-item"><span>🛍️</span><span>Purchase</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWOT -->
+<section id="swot">
+  <div class="container">
+    <div class="section-label">Strategic Analysis</div>
+    <h2 class="section-title">SWOT Analysis:<br><span>FootLab's Strategic Position</span></h2>
+  </div>
+  <div class="swot-grid">
+    <div class="swot-card strengths fade-up">
+      <div class="swot-letter">S</div>
+      <h3>Strengths</h3>
+      <ul class="swot-list">
+        <li>Trusted Bata brand with decades of loyalty</li>
+        <li>Wide retail network across Bangladesh</li>
+        <li>Strong existing customer base</li>
+        <li>Comfort-footwear expertise and heritage</li>
+      </ul>
+    </div>
+    <div class="swot-card weaknesses fade-up fade-up-delay-1">
+      <div class="swot-letter">W</div>
+      <h3>Weaknesses</h3>
+      <ul class="swot-list">
+        <li>High initial technology investment cost</li>
+        <li>Limited in-house healthcare expertise</li>
+        <li>Need for extensive staff training</li>
+        <li>Ongoing machine maintenance costs</li>
+      </ul>
+    </div>
+    <div class="swot-card opportunities fade-up fade-up-delay-2">
+      <div class="swot-letter">O</div>
+      <h3>Opportunities</h3>
+      <ul class="swot-list">
+        <li>Rising health awareness among consumers</li>
+        <li>Growing diabetic population requiring care</li>
+        <li>Increasing demand for personalized footwear</li>
+        <li>Expansion of health-tech services in retail</li>
+      </ul>
+    </div>
+    <div class="swot-card threats fade-up fade-up-delay-3">
+      <div class="swot-letter">T</div>
+      <h3>Threats</h3>
+      <ul class="swot-list">
+        <li>Competitors may replicate the concept</li>
+        <li>Technology may become outdated quickly</li>
+        <li>Price-sensitive customer segments</li>
+        <li>Economic instability affecting purchasing power</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET SEGMENTS -->
+<section id="segments">
+  <div class="container">
+    <div class="section-label">Who We Serve</div>
+    <h2 class="section-title" style="color:white">Target <span>Customer Segments</span></h2>
+    <p class="section-lead">Bata FootLab follows a differentiated targeting strategy — reaching those who need foot-health solutions the most.</p>
+    <div class="segments-grid">
+      <div class="segment-card fade-up">
+        <div class="segment-num">01</div>
+        <div class="segment-icon">🏥</div>
+        <h4>Primary Customers</h4>
+        <ul class="segment-list">
+          <li>Diabetic patients</li>
+          <li>Elderly people</li>
+          <li>People with foot pain or posture problems</li>
+        </ul>
+      </div>
+      <div class="segment-card fade-up fade-up-delay-1">
+        <div class="segment-num">02</div>
+        <div class="segment-icon">💼</div>
+        <h4>Secondary Customers</h4>
+        <ul class="segment-list">
+          <li>Office workers</li>
+          <li>Athletes and runners</li>
+          <li>Health-conscious urban consumers</li>
+        </ul>
+      </div>
+      <div class="segment-card fade-up fade-up-delay-2">
+        <div class="segment-num">03</div>
+        <div class="segment-icon">🤲</div>
+        <h4>Tertiary Customers</h4>
+        <ul class="segment-list">
+          <li>Existing Bata customers seeking better comfort</li>
+          <li>Shoppers wanting personalized shoe recommendations</li>
+        </ul>
+      </div>
+      <div class="segment-card fade-up fade-up-delay-3">
+        <div class="segment-num">04</div>
+        <div class="segment-icon">🏙️</div>
+        <h4>Initial Target Cities</h4>
+        <div class="cities-row">
+          <span class="city-badge">Dhaka</span>
+          <span class="city-badge">Chattogram</span>
+          <span class="city-badge">Sylhet</span>
+          <span class="city-badge">Khulna</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETING MIX -->
+<section id="mix">
+  <div class="container">
+    <div class="section-label">Marketing Strategy</div>
+    <h2 class="section-title">Marketing Mix:<br><span>Creating Value Through 7Ps</span></h2>
+    <p class="section-lead">A comprehensive framework ensuring FootLab delivers value at every customer touchpoint.</p>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:0 48px;">
+    <div class="mix-grid">
+      <div class="p-card fade-up">
+        <div class="p-card-icon">👟</div>
+        <h4>Product</h4>
+        <ul class="p-list">
+          <li>Smart foot scan</li>
+          <li>Personalized shoes & insoles</li>
+          <li>Foot-care suggestions</li>
+        </ul>
+      </div>
+      <div class="p-card fade-up fade-up-delay-1">
+        <div class="p-card-icon">💰</div>
+        <h4>Price</h4>
+        <ul class="p-list">
+          <li>Free basic scan</li>
+          <li>Premium diagnostic package</li>
+          <li>Bundle pricing (shoes + insoles)</li>
+        </ul>
+      </div>
+      <div class="p-card fade-up fade-up-delay-2">
+        <div class="p-card-icon">📍</div>
+        <h4>Place</h4>
+        <ul class="p-list">
+          <li>Selected Bata outlets</li>
+          <li>Major cities (phase-wise rollout)</li>
+        </ul>
+      </div>
+      <div class="p-card fade-up fade-up-delay-3">
+        <div class="p-card-icon">📢</div>
+        <h4>Promotion</h4>
+        <ul class="p-list">
+          <li>Social media campaigns</li>
+          <li>In-store demonstrations</li>
+          <li>Healthcare influencers & doctors</li>
+          <li>Awareness campaigns</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mix-grid-bottom" style="margin-top:2px;">
+      <div class="p-card fade-up">
+        <div class="p-card-icon">👥</div>
+        <h4>People</h4>
+        <ul class="p-list">
+          <li>Trained sales staff</li>
+          <li>Foot-care specialists</li>
+        </ul>
+      </div>
+      <div class="p-card fade-up fade-up-delay-1">
+        <div class="p-card-icon">⚙️</div>
+        <h4>Process</h4>
+        <ul class="p-list">
+          <li>Simple & fast service</li>
+          <li>Scan → Analysis → Recommendation → Purchase</li>
+        </ul>
+      </div>
+      <div class="p-card fade-up fade-up-delay-2">
+        <div class="p-card-icon">🏪</div>
+        <h4>Physical Evidence</h4>
+        <ul class="p-list">
+          <li>Modern FootLab corner</li>
+          <li>Digital foot report</li>
+          <li>Clean, trusted outlet experience</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-label">Implementation Plan</div>
+    <h2 class="section-title" style="color:white">Implementation <span>Roadmap</span></h2>
+    <p class="section-lead">To launch Bata FootLab successfully, different departments must work together in a coordinated effort.</p>
+    <div class="roadmap-grid">
+      <div class="roadmap-card fade-up">
+        <div class="roadmap-card-num">01</div>
+        <div class="roadmap-icon">📣</div>
+        <h4><span>Marketing</span> Function</h4>
+        <ul class="roadmap-list">
+          <li>Promote the service through social media</li>
+          <li>Run digital ads and in-store demos</li>
+          <li>Build health-awareness campaigns</li>
+        </ul>
+      </div>
+      <div class="roadmap-card fade-up fade-up-delay-1">
+        <div class="roadmap-card-num">02</div>
+        <div class="roadmap-icon">💹</div>
+        <h4><span>Finance</span> Function</h4>
+        <ul class="roadmap-list">
+          <li>Manage investment for scanning machines</li>
+          <li>Budget for software and staff training</li>
+          <li>Plan ROI and cost control</li>
+        </ul>
+      </div>
+      <div class="roadmap-card fade-up fade-up-delay-2">
+        <div class="roadmap-card-num">03</div>
+        <div class="roadmap-icon">🧑‍🤝‍🧑</div>
+        <h4><span>Human Resource</span> Function</h4>
+        <ul class="roadmap-list">
+          <li>Train employees to use foot scanners</li>
+          <li>Help staff explain reports to customers</li>
+          <li>Build service quality and confidence</li>
+        </ul>
+      </div>
+      <div class="roadmap-card fade-up fade-up-delay-3">
+        <div class="roadmap-card-num">04</div>
+        <div class="roadmap-icon">📋</div>
+        <h4><span>Accounting</span> Function</h4>
+        <ul class="roadmap-list">
+          <li>Track service costs and revenue</li>
+          <li>Monitor machine expenses</li>
+          <li>Measure profitability per outlet</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>Bata FootLab</h2>
+        <p>Step into Personalized Comfort · Since 1962</p>
+      </div>
+      <div class="footer-tagline">
+        "Walk Smarter.<br>Live Healthier."
+      </div>
+    </div>
+    <div class="footer-icons">
+      <div class="footer-icon-item">
+        <div class="footer-icon-circle">🦶</div>
+        <span>Smart Scan</span>
+      </div>
+      <div class="footer-icon-item">
+        <div class="footer-icon-circle">👟</div>
+        <span>Personalized Comfort</span>
+      </div>
+      <div class="footer-icon-item">
+        <div class="footer-icon-circle">❤️</div>
+        <span>Better Health</span>
+      </div>
+      <div class="footer-icon-item">
+        <div class="footer-icon-circle">🏃</div>
+        <span>Active Life</span>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div>
+        <div>Presented by <strong>Blue-Chip Minds</strong> · City University, Dept. of Business Administration</div>
+        <div style="margin-top:4px;opacity:0.5">Group Leader: Iffat Ara Nishat · Spring 2026</div>
+      </div>
+      <div class="footer-walk">WALKING TOGETHER TOWARDS A BETTER TOMORROW</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--red)' : '';
+    });
+  });
+</script>
+</body>
+</html>
